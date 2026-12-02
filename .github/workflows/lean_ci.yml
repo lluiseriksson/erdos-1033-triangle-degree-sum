@@ -13,8 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run independent zero-float N=7 certificate verifier
+      - name: Run independent zero-float N=6/N=7 stdlib verifier
         run: python3 verify/verify_zero_float.py
+
+      - name: Run second independent Read-Wilson Graph Atlas cross-verifier
+        run: |
+          python3 -m pip install --quiet networkx
+          python3 verify/verify_atlas_crosscheck.py
 
       - name: Build Lean 4.31.0 project (with Mathlib cache)
         uses: leanprover/lean-action@v1
