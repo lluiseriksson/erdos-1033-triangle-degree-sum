@@ -1,0 +1,31 @@
+name: Lean 4 & Zero-Float Certificate CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run independent zero-float N=7 certificate verifier
+        run: python3 verify/verify_zero_float.py
+
+      - name: Build Lean 4.31.0 project (with Mathlib cache)
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+          build-args: ""
+
+      - name: Audit axioms and check zero sorry / zero native_decide
+        run: |
+          if grep -rnE "\b(sorry|admit|native_decide)\b" Erdos1033/ Erdos1033.lean CheckAxioms.lean; then
+            echo "Forbidden token found!"
+            exit 1
+          fi
+          lake env lean CheckAxioms.lean

@@ -1,0 +1,16 @@
+import Erdos1033
+
+#print axioms Erdos1033.ordTriangle_variance_bound
+#print axioms Erdos1033.mantel_triangle_exists
+#print axioms Erdos1033.stability_triangle_degree_sum
+#print axioms Erdos1033.favorable_triangle_degree_correction
+#print axioms Erdos1033.constructive_sos_finite_n_lower_bound
+#print axioms Erdos1033.edge_density_gt_half
+#print axioms Erdos1033.master_flag_stability_transfer
+#print axioms Erdos1033.n4_all_64_graphs_le_zero
+#print axioms Erdos1033.erdos_1033_n4_end_to_end
+#print axioms Erdos1033.erdos_laskar_minimum
+#print axioms Erdos1033.erdos_laskar_attained
+#print axioms Erdos1033.bound_hierarchy_rational
+#print axioms Erdos1033.butterfly_below_erdos_laskar
+#print axioms Erdos1033.gap_closure_over_99_percent

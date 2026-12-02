@@ -1,0 +1,11 @@
+name = "Erdos1033TriangleDegreeSum"
+version = "1.0.0"
+defaultTargets = ["Erdos1033"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "Erdos1033"
