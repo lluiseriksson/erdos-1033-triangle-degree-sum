@@ -24,8 +24,18 @@ jobs:
 
       - name: Audit axioms and check zero sorry / zero native_decide
         run: |
-          if grep -rnE "\b(sorry|admit|native_decide)\b" Erdos1033/ Erdos1033.lean CheckAxioms.lean; then
-            echo "Forbidden token found!"
+          lake env lean CheckAxioms.lean | tee axioms.log
+          if grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "Non-standard axiom detected!"
             exit 1
           fi
-          lake env lean CheckAxioms.lean
+          python3 -c "
+          import glob, re
+          for path in sorted(glob.glob('Erdos1033/*.lean') + ['Erdos1033.lean', 'CheckAxioms.lean']):
+              txt = open(path, encoding='utf-8').read()
+              txt = re.sub(r'/-.*?-/', '', txt, flags=re.S)
+              txt = re.sub(r'--.*', '', txt)
+              m = re.search(r'\b(sorry|admit|native_decide)\b', txt)
+              assert m is None, f'Forbidden token {m.group(0)} in {path}'
+          print('Zero sorry / admit / native_decide in code: PASS')
+          "
