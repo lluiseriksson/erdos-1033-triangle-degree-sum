@@ -162,4 +162,97 @@ theorem n6_stability_eta_exact :
 theorem n4_stability_eta_exact :
     (3 / 2 - (663 / 500 : ℚ)) / 9 = 29 / 1500 := by norm_num
 
+/-- Abstract finite-n decoupling inequality (Proposition 3.2 core):
+if `p ∈ [0, 1)`, `E_ov ≤ B`, and the independent expectation `(1 - p) * E_disj + p * E_ov ≥ 0`,
+then the disjoint-tuple expectation satisfies `E_disj ≥ -(p / (1 - p)) * B`. -/
+theorem decoupling_overlap_lower_bound
+    (p B E_disj E_ov : ℚ) (hp0 : 0 ≤ p) (hp1 : p < 1) (hB : E_ov ≤ B)
+    (h_ind : 0 ≤ (1 - p) * E_disj + p * E_ov) :
+    -(p / (1 - p)) * B ≤ E_disj := by
+  have h1p : 0 < 1 - p := by linarith
+  have h_mul : p * E_ov ≤ p * B := mul_le_mul_of_nonneg_left hB hp0
+  have h_step : -(p * B) ≤ (1 - p) * E_disj := by linarith
+  rw [neg_mul, div_mul_eq_mul_div, ← neg_div, div_le_iff₀ h1p]
+  nlinarith
+
+/-- Finite-n overlap budget for standard SOS blocks (`N ≤ 7`, `m ∈ {1,2,3}`, `n ≥ 50`):
+if `0 ≤ p ≤ m^2 / (n - 6)` and `1 ≤ m ≤ 3`, then `p / (1 - p) ≤ 3 * m^2 / n`. -/
+theorem decoupling_budget_sos_n50
+    (n m p : ℚ) (hn : 50 ≤ n) (hm1 : 1 ≤ m) (hm3 : m ≤ 3)
+    (_hp0 : 0 ≤ p) (hp : p ≤ m ^ 2 / (n - 6)) :
+    p / (1 - p) ≤ 3 * m ^ 2 / n := by
+  have hn6 : 0 < n - 6 := by linarith
+  have hn0 : 0 < n := by linarith
+  have hm2 : m ^ 2 ≤ 9 := by nlinarith
+  have hp_lt1 : p < 1 := by
+    have h1 : m ^ 2 / (n - 6) < 1 := by rw [div_lt_one hn6]; nlinarith
+    linarith
+  have h1p : 0 < 1 - p := by linarith
+  have h_p_bound : p * (n - 6) ≤ m ^ 2 := (le_div_iff₀ hn6).mp hp
+  rw [div_le_div_iff₀ h1p hn0]
+  have h_key : p * (n + 3 * m ^ 2) ≤ 3 * m ^ 2 := by
+    have h_a : p * (n + 3 * m ^ 2) * (n - 6) = (p * (n - 6)) * (n + 3 * m ^ 2) := by ring
+    have h_b : (p * (n - 6)) * (n + 3 * m ^ 2) ≤ m ^ 2 * (n + 3 * m ^ 2) :=
+      mul_le_mul_of_nonneg_right h_p_bound (by nlinarith)
+    have h_c : m ^ 2 * (n + 3 * m ^ 2) ≤ 3 * m ^ 2 * (n - 6) := by nlinarith
+    nlinarith
+  linarith
+
+/-- Finite-n overlap budget for edge-density multipliers (`N ≤ 7`, `n ≥ 50`):
+if `0 ≤ p ≤ 10 / (n - 4)`, then `(1/2) * (p / (1 - p)) ≤ 10 / n`. -/
+theorem decoupling_budget_k2_n50
+    (n p : ℚ) (hn : 50 ≤ n) (_hp0 : 0 ≤ p) (hp : p ≤ 10 / (n - 4)) :
+    (1 / 2 : ℚ) * (p / (1 - p)) ≤ 10 / n := by
+  have hn4 : 0 < n - 4 := by linarith
+  have hn0 : 0 < n := by linarith
+  have hp_lt1 : p < 1 := by
+    have h1 : 10 / (n - 4) < 1 := by rw [div_lt_one hn4]; linarith
+    linarith
+  have h1p : 0 < 1 - p := by linarith
+  have h_p_bound : p * (n - 4) ≤ 10 := (le_div_iff₀ hn4).mp hp
+  have h_step : p * (n + 20) ≤ 20 := by nlinarith
+  have h_div : p / (1 - p) ≤ 20 / n := by
+    rw [div_le_div_iff₀ h1p hn0]
+    linarith
+  have h_eq : (1 / 2 : ℚ) * (20 / n) = 10 / n := by ring
+  linarith
+
+/-- Finite-n overlap budget for linear `K_3`-flags (`N ≤ 7`, `n ≥ 50`):
+if `0 ≤ p ≤ 3 / (n - 3)`, then `2 * (p / (1 - p)) ≤ 7 / n`. -/
+theorem decoupling_budget_k3lin_n50
+    (n p : ℚ) (hn : 50 ≤ n) (_hp0 : 0 ≤ p) (hp : p ≤ 3 / (n - 3)) :
+    2 * (p / (1 - p)) ≤ 7 / n := by
+  have hn3 : 0 < n - 3 := by linarith
+  have hn0 : 0 < n := by linarith
+  have hp_lt1 : p < 1 := by
+    have h1 : 3 / (n - 3) < 1 := by rw [div_lt_one hn3]; linarith
+    linarith
+  have h1p : 0 < 1 - p := by linarith
+  have h_p_bound : p * (n - 3) ≤ 3 := (le_div_iff₀ hn3).mp hp
+  have h_step : p * (2 * n + 7) ≤ 7 := by nlinarith
+  have h_div : p / (1 - p) ≤ 7 / (2 * n) := by
+    rw [div_le_div_iff₀ h1p (by positivity)]
+    linarith
+  have h_eq : 2 * (7 / (2 * n)) = 7 / n := by ring
+  linarith
+
+/-- Finite-n overlap budget for quadratic `K_3`-SOS (`N ≤ 7`, `n ≥ 50`):
+if `0 ≤ p ≤ 4 / (n - 4)`, then `2 * (p / (1 - p)) ≤ 10 / n`. -/
+theorem decoupling_budget_k3sos_n50
+    (n p : ℚ) (hn : 50 ≤ n) (_hp0 : 0 ≤ p) (hp : p ≤ 4 / (n - 4)) :
+    2 * (p / (1 - p)) ≤ 10 / n := by
+  have hn4 : 0 < n - 4 := by linarith
+  have hn0 : 0 < n := by linarith
+  have hp_lt1 : p < 1 := by
+    have h1 : 4 / (n - 4) < 1 := by rw [div_lt_one hn4]; linarith
+    linarith
+  have h1p : 0 < 1 - p := by linarith
+  have h_p_bound : p * (n - 4) ≤ 4 := (le_div_iff₀ hn4).mp hp
+  have h_step : p * (n + 5) ≤ 5 := by nlinarith
+  have h_div : p / (1 - p) ≤ 5 / n := by
+    rw [div_le_div_iff₀ h1p hn0]
+    linarith
+  have h_eq : 2 * (5 / n) = 10 / n := by ring
+  linarith
+
 end Erdos1033

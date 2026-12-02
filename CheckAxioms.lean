@@ -7,6 +7,11 @@ import Erdos1033
 #print axioms Erdos1033.constructive_sos_finite_n_lower_bound
 #print axioms Erdos1033.edge_density_gt_half
 #print axioms Erdos1033.master_flag_stability_transfer
+#print axioms Erdos1033.decoupling_overlap_lower_bound
+#print axioms Erdos1033.decoupling_budget_sos_n50
+#print axioms Erdos1033.decoupling_budget_k2_n50
+#print axioms Erdos1033.decoupling_budget_k3lin_n50
+#print axioms Erdos1033.decoupling_budget_k3sos_n50
 #print axioms Erdos1033.n4_all_64_graphs_le_zero
 #print axioms Erdos1033.erdos_1033_n4_end_to_end
 #print axioms Erdos1033.erdos_laskar_minimum
